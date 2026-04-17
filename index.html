@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aptitude Quiz Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Aptitude Quiz Generator</h1>
+            <p class="subtitle">Test your skills dynamically</p>
+        </header>
+
+        <nav class="navbar">
+            <button id="nav-dashboard" class="nav-btn active">Dashboard</button>
+            <button id="nav-quiz" class="nav-btn">New Quiz</button>
+        </nav>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="card active">
+            <h2>Your Dashboard</h2>
+            <div class="dash-stats">
+                <div class="stat-box">
+                    <h3>Quizzes Taken</h3>
+                    <p id="dash-total">0</p>
+                </div>
+                <div class="stat-box">
+                    <h3>Average Score</h3>
+                    <p id="dash-avg">0%</p>
+                </div>
+            </div>
+            <h3>Recent History</h3>
+            <div id="dash-history" class="history-list">
+                <!-- History items injected here -->
+            </div>
+        </section>
+
+        <!-- Configuration Section -->
+        <section id="config-section" class="card hidden">
+            <div class="form-group">
+                <label for="topic">Select Topic</label>
+                <select id="topic" required>
+                    <option value="" disabled selected>Choose a topic...</option>
+                    <option value="time_and_work">Time and Work</option>
+                    <option value="profit_loss">Profit and Loss</option>
+                    <option value="simple_interest">Simple Interest</option>
+                    <option value="speed_distance_time">Speed, Distance and Time</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="difficulty">Difficulty Level</label>
+                <select id="difficulty" required>
+                    <option value="easy">Easy</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="num-questions">Number of Questions</label>
+                <input type="number" id="num-questions" min="1" max="20" placeholder="e.g., 5" required>
+            </div>
+            
+            <button id="generate-btn" class="primary-btn">Generate Quiz</button>
+            <div id="config-error" class="error-message"></div>
+        </section>
+
+        <!-- Quiz Display Section -->
+        <section id="quiz-section" class="card hidden">
+            <div class="quiz-header">
+                <h2>Your Quiz</h2>
+                <div id="quiz-progress">0 / 0</div>
+            </div>
+            
+            <form id="quiz-form">
+                <div id="questions-container">
+                    <!-- Questions will be injected here dynamically -->
+                </div>
+                
+                <div class="action-bar">
+                    <button type="submit" id="submit-btn" class="primary-btn">Submit Quiz</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Output Section -->
+        <section id="result-section" class="card hidden">
+            <div class="score-card">
+                <h2>Quiz Complete</h2>
+                <div class="score-circle">
+                    <span id="final-score">0</span>
+                    <span class="score-divider">/</span>
+                    <span id="total-score">0</span>
+                </div>
+                <p id="score-message">Great job!</p>
+            </div>
+            
+            <div class="results-header">
+                <h3>Detailed Results</h3>
+            </div>
+            <div id="results-container">
+                <!-- Detailed results and explanations will be injected here -->
+            </div>
+            
+            <div class="action-bar">
+                <button id="restart-btn" class="secondary-btn">Create New Quiz</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Spinner Overlay for loading states -->
+    <div id="spinner" class="spinner-overlay hidden">
+        <div class="loader"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
